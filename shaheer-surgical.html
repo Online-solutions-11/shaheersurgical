@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shaheer Surgical — Precision Dental &amp; Beauty Instruments</title>
+<meta name="description" content="Shaheer Surgical — Manufacturers &amp; exporters of premium dental, beauty and surgical instruments. ISO certified. Trusted worldwide.">
+
+<!-- Bootstrap 5 -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+<!-- Bootstrap Icons -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --navy:#0B2340;
+    --navy-2:#0E2E52;
+    --white:#F8FAFB;
+    --paper:#FFFFFF;
+    --teal:#0FA3A3;
+    --teal-dark:#0B8484;
+    --steel:#7C8DA6;
+    --steel-light:#E4EAF0;
+    --brass:#C9A227;
+    --ink:#0B2340;
+    --muted:#5B6B82;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter',sans-serif;
+    color:var(--ink);
+    background:var(--white);
+    overflow-x:hidden;
+  }
+  h1,h2,h3,h4,.display-font{
+    font-family:'Space Grotesk',sans-serif;
+    letter-spacing:-0.01em;
+  }
+  .mono{
+    font-family:'JetBrains Mono',monospace;
+    letter-spacing:0.02em;
+  }
+  a{text-decoration:none;}
+  .text-teal{color:var(--teal) !important;}
+  .bg-navy{background:var(--navy) !important;}
+  .btn-teal{
+    background:var(--teal);
+    border:1px solid var(--teal);
+    color:#fff;
+    font-weight:600;
+    border-radius:2px;
+    padding:.75rem 1.75rem;
+    transition:.25s ease;
+    letter-spacing:.02em;
+  }
+  .btn-teal:hover{background:var(--teal-dark);border-color:var(--teal-dark);color:#fff;}
+  .btn-outline-navy{
+    border:1px solid rgba(11,35,64,.35);
+    color:var(--navy);
+    border-radius:2px;
+    font-weight:600;
+    padding:.75rem 1.75rem;
+    transition:.25s ease;
+  }
+  .btn-outline-navy:hover{background:var(--navy);color:#fff;border-color:var(--navy);}
+  .btn-outline-light-teal{
+    border:1px solid rgba(255,255,255,.4);
+    color:#fff;
+    border-radius:2px;
+    font-weight:600;
+    padding:.75rem 1.75rem;
+  }
+  .btn-outline-light-teal:hover{background:#fff;color:var(--navy);}
+
+  /* ---------- Ruler / tick divider — signature motif (instruments are measured to the mm) ---------- */
+  .ruler{
+    height:22px;
+    width:100%;
+    background-image:repeating-linear-gradient(90deg, var(--steel) 0 1px, transparent 1px 20px),
+                      repeating-linear-gradient(90deg, var(--steel) 0 1px, transparent 1px 100px);
+    background-size:20px 10px, 100px 18px;
+    background-position:bottom left, bottom left;
+    background-repeat:repeat-x;
+    opacity:.35;
+  }
+
+  /* ---------- Navbar ---------- */
+  .navbar{
+    background:rgba(11,35,64,.97);
+    padding:.9rem 0;
+    backdrop-filter:blur(6px);
+  }
+  .navbar .brand-mark{
+    width:38px;height:38px;
+    border:1.5px solid var(--teal);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    color:var(--teal);
+    transform:rotate(45deg);
+    font-size:.95rem;
+  }
+  .navbar .brand-mark span{transform:rotate(-45deg);}
+  .navbar-brand{color:#fff !important;font-family:'Space Grotesk';font-weight:600;font-size:1.15rem;}
+  .navbar-brand small{display:block;font-family:'JetBrains Mono';font-size:.6rem;color:var(--steel);letter-spacing:.15em;font-weight:400;}
+  .nav-link{color:rgba(255,255,255,.78) !important;font-weight:500;font-size:.92rem;margin:0 .4rem;}
+  .nav-link:hover{color:#fff !important;}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    background:var(--navy);
+    position:relative;
+    padding-top:9rem;
+    padding-bottom:6rem;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image:
+      linear-gradient(rgba(11,35,64,.86), rgba(11,35,64,.93)),
+      url('https://picsum.photos/id/26/1600/1000');
+    background-size:cover;
+    background-position:center;
+    filter:grayscale(45%) saturate(60%);
+    z-index:0;
+  }
+  .hero > .container{position:relative;z-index:1;}
+  .eyebrow{
+    font-family:'JetBrains Mono';
+    font-size:.78rem;
+    color:var(--teal);
+    letter-spacing:.2em;
+    text-transform:uppercase;
+  }
+  .hero h1{
+    color:#fff;
+    font-size:clamp(2.3rem, 5vw, 3.6rem);
+    font-weight:700;
+    line-height:1.08;
+  }
+  .hero p.lead{
+    color:rgba(255,255,255,.72);
+    font-size:1.1rem;
+    max-width:520px;
+  }
+  /* spec card — signature element, styled like a real instrument catalog card */
+  .spec-card{
+    background:var(--paper);
+    border-radius:2px;
+    box-shadow:0 25px 60px rgba(0,0,0,.35);
+    padding:1.6rem;
+    max-width:340px;
+  }
+  .spec-card .spec-head{
+    display:flex;justify-content:space-between;align-items:flex-start;
+    border-bottom:1px dashed var(--steel-light);
+    padding-bottom:.75rem;
+    margin-bottom:.9rem;
+  }
+  .spec-card .code{
+    font-family:'JetBrains Mono';
+    font-size:.72rem;
+    color:var(--teal-dark);
+    background:rgba(15,163,163,.08);
+    padding:.15rem .5rem;
+    border:1px solid rgba(15,163,163,.25);
+  }
+  .spec-card img{
+    width:100%;
+    height:170px;
+    object-fit:cover;
+    filter:grayscale(15%);
+    margin-bottom:.9rem;
+    border:1px solid var(--steel-light);
+  }
+  .spec-row{
+    display:flex;justify-content:space-between;
+    font-size:.82rem;
+    padding:.35rem 0;
+    border-bottom:1px solid var(--steel-light);
+    color:var(--muted);
+  }
+  .spec-row span:last-child{font-family:'JetBrains Mono';color:var(--ink);font-weight:500;}
+
+  .stat-strip{
+    background:var(--navy-2);
+    border-top:1px solid rgba(255,255,255,.08);
+  }
+  .stat-strip .stat-num{
+    font-family:'Space Grotesk';
+    font-weight:700;
+    font-size:2.1rem;
+    color:#fff;
+  }
+  .stat-strip .stat-label{
+    font-family:'JetBrains Mono';
+    font-size:.7rem;
+    letter-spacing:.12em;
+    color:var(--steel);
+    text-transform:uppercase;
+  }
+
+  /* ---------- Section basics ---------- */
+  section{padding:6rem 0;}
+  .section-label{
+    font-family:'JetBrains Mono';
+    font-size:.75rem;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    color:var(--teal-dark);
+  }
+  .section-title{
+    font-size:clamp(1.7rem,3vw,2.5rem);
+    font-weight:700;
+    color:var(--navy);
+  }
+  .section-sub{color:var(--muted);max-width:600px;}
+
+  /* ---------- Category / catalog cards ---------- */
+  .cat-card{
+    background:var(--paper);
+    border:1px solid var(--steel-light);
+    transition:.3s ease;
+    height:100%;
+  }
+  .cat-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 20px 40px rgba(11,35,64,.1);
+    border-color:var(--teal);
+  }
+  .cat-card .img-wrap{
+    height:210px;
+    overflow:hidden;
+    position:relative;
+  }
+  .cat-card img{
+    width:100%;height:100%;object-fit:cover;
+    filter:grayscale(20%);
+    transition:.5s ease;
+  }
+  .cat-card:hover img{transform:scale(1.06);filter:grayscale(0%);}
+  .cat-card .tag{
+    position:absolute;top:.8rem;left:.8rem;
+    background:var(--navy);
+    color:var(--teal);
+    font-family:'JetBrains Mono';
+    font-size:.65rem;
+    padding:.25rem .55rem;
+    letter-spacing:.08em;
+  }
+  .cat-card .body{padding:1.4rem;}
+  .cat-card h3{font-size:1.15rem;font-weight:600;}
+  .cat-card ul{
+    list-style:none;padding:0;margin:.8rem 0 0;
+    font-size:.85rem;color:var(--muted);
+  }
+  .cat-card ul li{padding:.25rem 0;display:flex;gap:.5rem;align-items:center;}
+  .cat-card ul li i{color:var(--teal);font-size:.7rem;}
+
+  /* ---------- Why us ---------- */
+  .why-item{padding:1.6rem 0;border-bottom:1px solid var(--steel-light);}
+  .why-item .num{
+    font-family:'JetBrains Mono';
+    color:var(--steel);
+    font-size:.8rem;
+  }
+  .why-item h4{font-weight:600;margin:.3rem 0 .4rem;}
+  .why-item p{color:var(--muted);font-size:.92rem;margin:0;}
+
+  .why-visual{
+    position:relative;
+    height:100%;
+    min-height:420px;
+    background:url('https://picsum.photos/id/60/900/1100') center/cover;
+    filter:grayscale(10%);
+  }
+  .why-visual::after{
+    content:"ISO 13485 CERTIFIED";
+    position:absolute;bottom:1.5rem;left:1.5rem;
+    background:var(--paper);
+    font-family:'JetBrains Mono';
+    font-size:.7rem;
+    letter-spacing:.1em;
+    padding:.6rem 1rem;
+    color:var(--navy);
+    border-left:3px solid var(--teal);
+  }
+
+  /* ---------- Process ---------- */
+  .process-strip{background:var(--steel-light);}
+  .process-step{text-align:center;position:relative;padding:0 1rem;}
+  .process-step .step-num{
+    font-family:'Space Grotesk';
+    font-weight:700;
+    font-size:1rem;
+    color:#fff;
+    background:var(--teal);
+    width:38px;height:38px;
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    margin:0 auto 1rem;
+  }
+  .process-step h5{font-weight:600;font-size:.95rem;}
+  .process-step p{font-size:.8rem;color:var(--muted);}
+  .process-line{
+    position:absolute;top:19px;left:calc(50% + 30px);right:calc(-50% + 30px);
+    height:1px;background:repeating-linear-gradient(90deg, var(--steel) 0 6px, transparent 6px 12px);
+  }
+
+  /* ---------- Certifications ---------- */
+  .cert-badge{
+    border:1px solid var(--steel-light);
+    padding:1.2rem;
+    text-align:center;
+    background:var(--paper);
+    height:100%;
+  }
+  .cert-badge i{font-size:1.6rem;color:var(--brass);}
+  .cert-badge .code{font-family:'JetBrains Mono';font-size:.7rem;color:var(--muted);margin-top:.4rem;display:block;}
+
+  /* ---------- Testimonials ---------- */
+  .testimonial-card{
+    background:var(--navy);
+    color:#fff;
+    padding:2.2rem;
+    height:100%;
+  }
+  .testimonial-card i.bi-quote{color:var(--teal);font-size:1.8rem;}
+  .testimonial-card p{color:rgba(255,255,255,.82);font-size:.95rem;}
+  .testimonial-card .who{font-family:'JetBrains Mono';font-size:.75rem;color:var(--steel);}
+
+  /* ---------- Contact ---------- */
+  .contact-panel{background:var(--navy);color:#fff;}
+  .contact-panel .form-control{
+    background:rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.18);
+    color:#fff;
+    border-radius:2px;
+    padding:.75rem 1rem;
+  }
+  .contact-panel .form-control::placeholder{color:rgba(255,255,255,.4);}
+  .contact-panel .form-control:focus{
+    background:rgba(255,255,255,.09);
+    border-color:var(--teal);
+    box-shadow:0 0 0 .2rem rgba(15,163,163,.2);
+    color:#fff;
+  }
+  .contact-info-item{display:flex;gap:1rem;align-items:flex-start;margin-bottom:1.4rem;}
+  .contact-info-item i{color:var(--teal);font-size:1.1rem;margin-top:.2rem;}
+  .contact-info-item h6{font-weight:600;margin-bottom:.2rem;}
+  .contact-info-item p{color:rgba(255,255,255,.68);font-size:.88rem;margin:0;}
+
+  /* ---------- Footer ---------- */
+  footer{background:#081A31;color:rgba(255,255,255,.6);padding:3rem 0 1.5rem;}
+  footer a{color:rgba(255,255,255,.6);}
+  footer a:hover{color:var(--teal);}
+  footer h6{color:#fff;font-weight:600;font-family:'Space Grotesk';}
+  .footer-bottom{border-top:1px solid rgba(255,255,255,.08);margin-top:2rem;padding-top:1.2rem;font-size:.82rem;}
+  .social-icon{
+    width:34px;height:34px;border:1px solid rgba(255,255,255,.2);
+    display:flex;align-items:center;justify-content:center;
+    border-radius:50%;
+  }
+  .social-icon:hover{border-color:var(--teal);}
+
+  /* reveal on scroll */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease, transform .7s ease;}
+  .reveal.show{opacity:1;transform:translateY(0);}
+
+  /* back to top */
+  #backToTop{
+    position:fixed;bottom:24px;right:24px;z-index:999;
+    width:46px;height:46px;border-radius:50%;
+    background:var(--teal);color:#fff;border:none;
+    display:none;align-items:center;justify-content:center;
+    box-shadow:0 8px 20px rgba(0,0,0,.25);
+  }
+
+  @media (max-width:767px){
+    .why-visual{min-height:260px;}
+    .process-line{display:none;}
+    section{padding:4rem 0;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ NAVBAR ============ -->
+<nav class="navbar navbar-expand-lg fixed-top">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="#top">
+      <span class="brand-mark"><span>SS</span></span>
+      <span>SHAHEER SURGICAL<small>DENTAL &amp; BEAUTY INSTRUMENTS · EST. SIALKOT</small></span>
+    </a>
+    <button class="navbar-toggler border-0 text-white" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <i class="bi bi-list text-white fs-2"></i>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navMenu">
+      <ul class="navbar-nav align-items-lg-center gap-lg-2">
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#products">Products</a></li>
+        <li class="nav-item"><a class="nav-link" href="#process">Process</a></li>
+        <li class="nav-item"><a class="nav-link" href="#certifications">Certifications</a></li>
+        <li class="nav-item"><a class="nav-link" href="#testimonials">Clients</a></li>
+        <li class="nav-item ms-lg-2">
+          <a href="#contact" class="btn btn-teal btn-sm px-3">Get Quote</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="top">
+  <div class="container">
+    <div class="row align-items-center gy-5">
+      <div class="col-lg-6">
+        <div class="eyebrow mb-3">Precision · Sterility · Trust — Since 1998</div>
+        <h1 class="mb-4">Instruments engineered for <span class="text-teal">the finest detail</span> work.</h1>
+        <p class="lead mb-4">Shaheer Surgical manufactures and exports premium dental, beauty and surgical instruments from Sialkot, Pakistan — forged in German-grade stainless steel, finished to a mirror tolerance, and trusted in over 40 countries.</p>
+        <div class="d-flex flex-wrap gap-3">
+          <a href="#products" class="btn btn-teal">View Product Range</a>
+          <a href="#contact" class="btn btn-outline-light-teal">Request Catalogue</a>
+        </div>
+      </div>
+      <div class="col-lg-6 d-flex justify-content-lg-end">
+        <div class="spec-card">
+          <div class="spec-head">
+            <div>
+              <div class="text-muted" style="font-size:.75rem;">FEATURED INSTRUMENT</div>
+              <div class="fw-semibold" style="font-family:'Space Grotesk';">Dental Extraction Forceps</div>
+            </div>
+            <div class="code">SS-DEN-104</div>
+          </div>
+          <img src="https://picsum.photos/id/106/500/340" alt="Dental extraction forceps instrument">
+          <div class="spec-row"><span>Material</span><span>Stainless Steel 420</span></div>
+          <div class="spec-row"><span>Finish</span><span>Mirror / Satin</span></div>
+          <div class="spec-row"><span>Length</span><span>145 mm</span></div>
+          <div class="spec-row"><span>Sterilization</span><span>Autoclavable</span></div>
+          <div class="spec-row" style="border-bottom:none;"><span>Certification</span><span>CE / ISO 13485</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="ruler bg-navy"></div>
+
+<!-- ============ STAT STRIP ============ -->
+<div class="stat-strip py-5">
+  <div class="container">
+    <div class="row text-center gy-4">
+      <div class="col-6 col-md-3">
+        <div class="stat-num"><span class="counter" data-target="27">0</span>+</div>
+        <div class="stat-label">Years of Craft</div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-num"><span class="counter" data-target="40">0</span>+</div>
+        <div class="stat-label">Countries Served</div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-num"><span class="counter" data-target="1200">0</span>+</div>
+        <div class="stat-label">Instrument Variants</div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-num"><span class="counter" data-target="98">0</span>%</div>
+        <div class="stat-label">Client Retention</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ABOUT ============ -->
+<section id="about">
+  <div class="container">
+    <div class="row align-items-center gy-5">
+      <div class="col-lg-6 reveal">
+        <div class="why-visual"></div>
+      </div>
+      <div class="col-lg-6 reveal">
+        <div class="section-label mb-2">Who We Are</div>
+        <h2 class="section-title mb-3">Precision manufacturing, family-run since 1998.</h2>
+        <p class="section-sub mb-4">Shaheer Surgical began as a two-man forging workshop in Sialkot's instrument district and has grown into a full-line manufacturer of dental, beauty and surgical instruments — without losing the hand-finishing standards it started with. Every piece is forged, ground, polished and inspected under one roof.</p>
+
+        <div class="why-item">
+          <div class="num">01</div>
+          <h4>In-house forging &amp; grinding</h4>
+          <p>No outsourced blanks — full control over steel quality and tolerance from the first strike.</p>
+        </div>
+        <div class="why-item">
+          <div class="num">02</div>
+          <h4>Hand-finished, individually inspected</h4>
+          <p>Every instrument passes a manual joint, edge and finish check before packaging.</p>
+        </div>
+        <div class="why-item" style="border-bottom:none;">
+          <div class="num">03</div>
+          <h4>OEM &amp; private label ready</h4>
+          <p>Custom logo etching, packaging and kit assembly for clinics, salons and distributors.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRODUCTS ============ -->
+<section id="products" class="bg-white" style="background:var(--steel-light);">
+  <div class="container">
+    <div class="row mb-5">
+      <div class="col-lg-7 reveal">
+        <div class="section-label mb-2">What We Manufacture</div>
+        <h2 class="section-title mb-3">Three disciplines, one standard of finish.</h2>
+        <p class="section-sub">From clinical extraction sets to salon-grade beauty tools, every category is forged and finished to the same surgical tolerance.</p>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <!-- Dental -->
+      <div class="col-md-4 reveal">
+        <div class="cat-card">
+          <div class="img-wrap">
+            <span class="tag">DENTAL</span>
+            <img src="https://picsum.photos/id/1005/500/400" alt="Dental instruments tray">
+          </div>
+          <div class="body">
+            <h3>Dental Instruments</h3>
+            <p class="section-sub mb-0" style="font-size:.88rem;">Extraction, restorative &amp; orthodontic tools built for clinical precision.</p>
+            <ul>
+              <li><i class="bi bi-dot"></i>Extraction Forceps &amp; Elevators</li>
+              <li><i class="bi bi-dot"></i>Scalers &amp; Curettes</li>
+              <li><i class="bi bi-dot"></i>Orthodontic Pliers</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <!-- Beauty -->
+      <div class="col-md-4 reveal">
+        <div class="cat-card">
+          <div class="img-wrap">
+            <span class="tag">BEAUTY</span>
+            <img src="https://picsum.photos/id/342/500/400" alt="Beauty and manicure instruments">
+          </div>
+          <div class="body">
+            <h3>Beauty Instruments</h3>
+            <p class="section-sub mb-0" style="font-size:.88rem;">Manicure, pedicure &amp; cosmetology tools finished to a salon-grade edge.</p>
+            <ul>
+              <li><i class="bi bi-dot"></i>Cuticle Nippers &amp; Pushers</li>
+              <li><i class="bi bi-dot"></i>Eyelash &amp; Eyebrow Tweezers</li>
+              <li><i class="bi bi-dot"></i>Facial &amp; Skincare Tools</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <!-- Surgical -->
+      <div class="col-md-4 reveal">
+        <div class="cat-card">
+          <div class="img-wrap">
+            <span class="tag">SURGICAL</span>
+            <img src="https://picsum.photos/id/1074/500/400" alt="Surgical instruments set">
+          </div>
+          <div class="body">
+            <h3>Surgical Instruments</h3>
+            <p class="section-sub mb-0" style="font-size:.88rem;">General &amp; minor surgery sets for hospitals and clinics worldwide.</p>
+            <ul>
+              <li><i class="bi bi-dot"></i>Scissors &amp; Forceps</li>
+              <li><i class="bi bi-dot"></i>Scalpel Handles &amp; Blades</li>
+              <li><i class="bi bi-dot"></i>Needle Holders</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center mt-5 reveal">
+      <a href="#contact" class="btn btn-outline-navy">Request Full Catalogue (PDF)</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROCESS ============ -->
+<section id="process" class="process-strip">
+  <div class="container">
+    <div class="row mb-5">
+      <div class="col-lg-7 reveal">
+        <div class="section-label mb-2">How It's Made</div>
+        <h2 class="section-title mb-3">From raw steel to sterile tray.</h2>
+      </div>
+    </div>
+    <div class="row gy-5">
+      <div class="col-6 col-md-2 process-step reveal">
+        <div class="process-line"></div>
+        <div class="step-num">1</div>
+        <h5>Forging</h5>
+        <p>Surgical-grade steel bars shaped under heat and pressure.</p>
+      </div>
+      <div class="col-6 col-md-2 process-step reveal">
+        <div class="process-line"></div>
+        <div class="step-num">2</div>
+        <h5>Milling</h5>
+        <p>CNC milling for exact joint and jaw tolerances.</p>
+      </div>
+      <div class="col-6 col-md-2 process-step reveal">
+        <div class="process-line"></div>
+        <div class="step-num">3</div>
+        <h5>Grinding</h5>
+        <p>Edges and profiles ground to specification.</p>
+      </div>
+      <div class="col-6 col-md-2 process-step reveal">
+        <div class="process-line"></div>
+        <div class="step-num">4</div>
+        <h5>Polishing</h5>
+        <p>Hand-polished to mirror or satin finish.</p>
+      </div>
+      <div class="col-6 col-md-2 process-step reveal">
+        <div class="process-line"></div>
+        <div class="step-num">5</div>
+        <h5>Inspection</h5>
+        <p>Every unit manually checked for defects.</p>
+      </div>
+      <div class="col-6 col-md-2 process-step reveal">
+        <div class="step-num">6</div>
+        <h5>Packing</h5>
+        <p>Sterile-ready packaging, custom branding available.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CERTIFICATIONS ============ -->
+<section id="certifications">
+  <div class="container">
+    <div class="row mb-5">
+      <div class="col-lg-7 reveal">
+        <div class="section-label mb-2">Compliance</div>
+        <h2 class="section-title mb-3">Certified to international standards.</h2>
+      </div>
+    </div>
+    <div class="row g-3">
+      <div class="col-6 col-md-3 reveal">
+        <div class="cert-badge">
+          <i class="bi bi-patch-check"></i>
+          <div class="fw-semibold mt-2">ISO 13485</div>
+          <span class="code">MEDICAL DEVICES QMS</span>
+        </div>
+      </div>
+      <div class="col-6 col-md-3 reveal">
+        <div class="cert-badge">
+          <i class="bi bi-award"></i>
+          <div class="fw-semibold mt-2">CE Marked</div>
+          <span class="code">EU CONFORMITY</span>
+        </div>
+      </div>
+      <div class="col-6 col-md-3 reveal">
+        <div class="cert-badge">
+          <i class="bi bi-shield-check"></i>
+          <div class="fw-semibold mt-2">ISO 9001</div>
+          <span class="code">QUALITY MANAGEMENT</span>
+        </div>
+      </div>
+      <div class="col-6 col-md-3 reveal">
+        <div class="cert-badge">
+          <i class="bi bi-globe-asia-australia"></i>
+          <div class="fw-semibold mt-2">GMP Compliant</div>
+          <span class="code">GOOD MFG PRACTICE</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section id="testimonials" style="background:var(--steel-light);">
+  <div class="container">
+    <div class="row mb-5">
+      <div class="col-lg-7 reveal">
+        <div class="section-label mb-2">Client Word</div>
+        <h2 class="section-title mb-3">Trusted by clinics &amp; distributors worldwide.</h2>
+      </div>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4 reveal">
+        <div class="testimonial-card">
+          <i class="bi bi-quote"></i>
+          <p class="mt-2">Consistent tolerance across every order — our dental clinics have never had a quality complaint since switching to Shaheer.</p>
+          <div class="who">DENTAL DISTRIBUTOR — GERMANY</div>
+        </div>
+      </div>
+      <div class="col-md-4 reveal">
+        <div class="testimonial-card">
+          <i class="bi bi-quote"></i>
+          <p class="mt-2">The beauty tool range is salon-ready out of the box. Packaging and private labelling made our launch effortless.</p>
+          <div class="who">COSMETIC BRAND OWNER — UAE</div>
+        </div>
+      </div>
+      <div class="col-md-4 reveal">
+        <div class="testimonial-card">
+          <i class="bi bi-quote"></i>
+          <p class="mt-2">Fast turnaround, transparent documentation, and instruments that pass every sterilization cycle without corrosion.</p>
+          <div class="who">HOSPITAL PROCUREMENT — UK</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact" class="contact-panel">
+  <div class="container">
+    <div class="row gy-5">
+      <div class="col-lg-5 reveal">
+        <div class="section-label mb-2" style="color:var(--teal);">Get In Touch</div>
+        <h2 class="section-title mb-4" style="color:#fff;">Request a quote or catalogue.</h2>
+
+        <div class="contact-info-item">
+          <i class="bi bi-geo-alt"></i>
+          <div><h6>Head Office</h6><p>Surgical Instruments Zone, Sialkot, Punjab, Pakistan</p></div>
+        </div>
+        <div class="contact-info-item">
+          <i class="bi bi-telephone"></i>
+          <div><h6>Call Us</h6><p>+92 300 0000000</p></div>
+        </div>
+        <div class="contact-info-item">
+          <i class="bi bi-envelope"></i>
+          <div><h6>Email</h6><p>info@shaheersurgical.com</p></div>
+        </div>
+        <div class="d-flex gap-2 mt-4">
+          <a href="#" class="social-icon"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="social-icon"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="social-icon"><i class="bi bi-linkedin"></i></a>
+          <a href="#" class="social-icon"><i class="bi bi-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-7 reveal">
+        <form id="quoteForm" class="row g-3" novalidate>
+          <div class="col-md-6">
+            <label class="form-label small text-white-50">Full Name</label>
+            <input type="text" class="form-control" placeholder="Your name" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small text-white-50">Company</label>
+            <input type="text" class="form-control" placeholder="Company / Clinic name">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small text-white-50">Email</label>
+            <input type="email" class="form-control" placeholder="you@company.com" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small text-white-50">Phone / WhatsApp</label>
+            <input type="text" class="form-control" placeholder="+92 ...">
+          </div>
+          <div class="col-12">
+            <label class="form-label small text-white-50">Product Interest</label>
+            <select class="form-control form-select">
+              <option>Dental Instruments</option>
+              <option>Beauty Instruments</option>
+              <option>Surgical Instruments</option>
+              <option>Custom / OEM Order</option>
+            </select>
+          </div>
+          <div class="col-12">
+            <label class="form-label small text-white-50">Message</label>
+            <textarea class="form-control" rows="4" placeholder="Tell us what you need..." required></textarea>
+          </div>
+          <div class="col-12">
+            <button type="submit" class="btn btn-teal">Send Request</button>
+            <span id="formMsg" class="ms-3 small text-teal" style="display:none;"><i class="bi bi-check-circle me-1"></i>Thank you — we'll respond within 24 hours.</span>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container">
+    <div class="row gy-4">
+      <div class="col-lg-4">
+        <div class="d-flex align-items-center gap-2 mb-3">
+          <span class="brand-mark"><span>SS</span></span>
+          <span class="text-white fw-semibold" style="font-family:'Space Grotesk';">SHAHEER SURGICAL</span>
+        </div>
+        <p class="small">Manufacturers &amp; exporters of premium dental, beauty and surgical instruments, forged and finished in Sialkot, Pakistan.</p>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h6 class="mb-3">Company</h6>
+        <ul class="list-unstyled small">
+          <li class="mb-2"><a href="#about">About Us</a></li>
+          <li class="mb-2"><a href="#process">Our Process</a></li>
+          <li class="mb-2"><a href="#certifications">Certifications</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h6 class="mb-3">Products</h6>
+        <ul class="list-unstyled small">
+          <li class="mb-2"><a href="#products">Dental</a></li>
+          <li class="mb-2"><a href="#products">Beauty</a></li>
+          <li class="mb-2"><a href="#products">Surgical</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4">
+        <h6 class="mb-3">Newsletter</h6>
+        <p class="small">Get new catalogue releases &amp; trade fair updates.</p>
+        <form class="d-flex gap-2" onsubmit="return false;">
+          <input type="email" class="form-control form-control-sm" placeholder="Email address" style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);color:#fff;">
+          <button class="btn btn-teal btn-sm">Join</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom d-flex flex-wrap justify-content-between gap-2">
+      <span>© 2026 Shaheer Surgical. All rights reserved.</span>
+      <span>Sialkot, Pakistan · Est. 1998</span>
+    </div>
+  </div>
+</footer>
+
+<button id="backToTop"><i class="bi bi-arrow-up"></i></button>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target); }
+    });
+  },{threshold:.15});
+  revealEls.forEach(el=>io.observe(el));
+
+  // Counter animation
+  const counters = document.querySelectorAll('.counter');
+  const counterIO = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        const el = entry.target;
+        const target = +el.dataset.target;
+        let cur = 0;
+        const step = Math.max(1, Math.ceil(target/60));
+        const tick = ()=>{
+          cur += step;
+          if(cur >= target){ el.textContent = target; return; }
+          el.textContent = cur;
+          requestAnimationFrame(tick);
+        };
+        tick();
+        counterIO.unobserve(el);
+      }
+    });
+  },{threshold:.5});
+  counters.forEach(c=>counterIO.observe(c));
+
+  // Navbar shadow on scroll
+  const nav = document.querySelector('.navbar');
+  window.addEventListener('scroll', ()=>{
+    nav.style.boxShadow = window.scrollY > 40 ? '0 6px 20px rgba(0,0,0,.25)' : 'none';
+    document.getElementById('backToTop').style.display = window.scrollY > 500 ? 'flex' : 'none';
+  });
+
+  document.getElementById('backToTop').addEventListener('click', ()=>{
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  // Contact form (front-end only demo)
+  document.getElementById('quoteForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    if(this.checkValidity() === false){ this.classList.add('was-validated'); return; }
+    document.getElementById('formMsg').style.display = 'inline';
+    this.reset();
+    setTimeout(()=>{ document.getElementById('formMsg').style.display = 'none'; }, 5000);
+  });
+</script>
+</body>
+</html>
